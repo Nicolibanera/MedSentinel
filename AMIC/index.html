@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSecure Sentinel - Medical Device Security Management | AMIC Diagnostic Center</title>
+    <link rel="stylesheet" href="medsecure.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/apexcharts@3.35.0/dist/apexcharts.css">
+</head>
+<body>
+    <div class="medsecure-container">
+        <!-- Security Status Header -->
+        <div class="security-status-bar">
+            <div class="status-indicator">
+                <div class="status-dot critical"></div>
+                <span class="status-text">CRITICAL ALERT: 5 Medical Devices Require Immediate Attention</span>
+            </div>
+            <div class="last-scan">
+                <i class="fas fa-sync-alt"></i>
+                <span>Last Scan: <span id="lastScanTime">5 minutes ago</span></span>
+            </div>
+            <button class="emergency-scan-btn">
+                <i class="fas fa-shield-alt"></i>
+                Emergency Vulnerability Scan
+            </button>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <nav class="security-sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-heart"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2>MedSecure</h2>
+                            <span class="logo-subtitle">SENTINEL</span>
+                        </div>
+                    </div>
+                    <div class="facility-info">
+                        <i class="fas fa-hospital"></i>
+                        <span>AMIC Diagnostic Center</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-nav">
+                    <div class="nav-section">
+                        <h4 class="section-title">Security Operations</h4>
+                        <ul class="nav-menu">
+                            <li class="nav-item active" data-page="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Security Dashboard</span>
+                                <span class="nav-badge danger">5</span>
+                            </li>
+                            <li class="nav-item" data-page="devices">
+                                <i class="fas fa-microchip"></i>
+                                <span>Medical Devices</span>
+                                <span class="nav-count">48</span>
+                            </li>
+                            <li class="nav-item" data-page="vulnerabilities">
+                                <i class="fas fa-bug"></i>
+                                <span>Vulnerabilities</span>
+                                <span class="nav-badge warning">23</span>
+                            </li>
+                            <li class="nav-item" data-page="network">
+                                <i class="fas fa-network-wired"></i>
+                                <span>Network Map</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h4 class="section-title">Risk Management</h4>
+                        <ul class="nav-menu">
+                            <li class="nav-item" data-page="assessments">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span>Risk Assessments</span>
+                            </li>
+                            <li class="nav-item" data-page="remediation">
+                                <i class="fas fa-tools"></i>
+                                <span>Remediation Plans</span>
+                                <span class="nav-badge warning">8</span>
+                            </li>
+                            <li class="nav-item" data-page="compliance">
+                                <i class="fas fa-file-contract"></i>
+                                <span>Compliance</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="nav-section">
+                        <h4 class="section-title">Monitoring & Reports</h4>
+                        <ul class="nav-menu">
+                            <li class="nav-item" data-page="alerts">
+                                <i class="fas fa-bell"></i>
+                                <span>Security Alerts</span>
+                                <span class="nav-badge">12</span>
+                            </li>
+                            <li class="nav-item" data-page="reports">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Reports & Analytics</span>
+                            </li>
+                            <li class="nav-item" data-page="audit">
+                                <i class="fas fa-history"></i>
+                                <span>Audit Trail</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="system-health">
+                        <h5>System Health</h5>
+                        <div class="health-metric">
+                            <span class="metric-label">Device Discovery</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 92%"></div>
+                            </div>
+                            <span class="metric-value">92%</span>
+                        </div>
+                        <div class="health-metric">
+                            <span class="metric-label">Scan Accuracy</span>
+                            <div class="metric-bar">
+                                <div class="metric-fill" style="width: 96%"></div>
+                            </div>
+                            <span class="metric-value">96%</span>
+                        </div>
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Biomedical Engineer</span>
+                            <span class="user-role">Security Level: Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="dashboard-main">
+                <!-- Security Dashboard -->
+                <section id="dashboard" class="dashboard-page active">
+                    <div class="page-header">
+                        <h1><i class="fas fa-shield-alt"></i> Medical Device Security Dashboard</h1>
+                        <div class="header-actions">
+                            <div class="time-filter">
+                                <i class="fas fa-clock"></i>
+                                <select id="timeRange">
+                                    <option>Last 24 Hours</option>
+                                    <option>Last 7 Days</option>
+                                    <option>Last 30 Days</option>
+                                    <option>Custom Range</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="exportReport">
+                                <i class="fas fa-download"></i> Export Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Critical Alerts Banner -->
+                    <div class="critical-alert-banner">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>CRITICAL SECURITY ALERT</h4>
+                            <p>5 medical devices have vulnerabilities rated CRITICAL. Immediate remediation required.</p>
+                            <div class="alert-devices">
+                                <span class="device-tag">MRI Scanner (Room 1)</span>
+                                <span class="device-tag">CT Scanner 64-Slice</span>
+                                <span class="device-tag">Lab Analyzer H2000</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" id="viewCritical">
+                            View Critical Vulnerabilities
+                        </button>
+                    </div>
+
+                    <!-- Security Metrics Overview -->
+                    <div class="metrics-grid">
+                        <div class="metric-card critical">
+                            <div class="metric-header">
+                                <h3>Critical Vulnerabilities</h3>
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <div class="metric-value">5</div>
+                            <div class="metric-trend">
+                                <i class="fas fa-arrow-up"></i> 2 new since yesterday
+                            </div>
+                            <div class="metric-detail">
+                                Affecting 3 high-criticality devices
+                            </div>
+                        </div>
+
+                        <div class="metric-card warning">
+                            <div class="metric-header">
+                                <h3>High Vulnerabilities</h3>
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="metric-value">12</div>
+                            <div class="metric-trend">
+                                <i class="fas fa-arrow-down"></i> 3 resolved this week
+                            </div>
+                            <div class="metric-detail">
+                                8 require patch, 4 need configuration
+                            </div>
+                        </div>
+
+                        <div class="metric-card info">
+                            <div class="metric-header">
+                                <h3>Devices at Risk</h3>
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <div class="metric-value">18/48</div>
+                            <div class="metric-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 37.5%"></div>
+                                </div>
+                            </div>
+                            <div class="metric-detail">
+                                37.5% of medical devices have vulnerabilities
+                            </div>
+                        </div>
+
+                        <div class="metric-card success">
+                            <div class="metric-header">
+                                <h3>Compliance Score</h3>
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-value">78%</div>
+                            <div class="metric-trend">
+                                <i class="fas fa-arrow-up"></i> 5% improvement
+                            </div>
+                            <div class="metric-detail">
+                                Meeting 6/8 regulatory requirements
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Device Risk Distribution -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-chart-pie"></i> Device Risk Distribution by Department</h3>
+                            <select class="department-filter">
+                                <option>All Departments</option>
+                                <option>Radiology</option>
+                                <option>Laboratory</option>
+                                <option>Cardiology</option>
+                                <option>General Imaging</option>
+                            </select>
+                        </div>
+                        <div class="section-content">
+                            <div class="chart-container">
+                                <div id="riskDistributionChart"></div>
+                            </div>
+                            <div class="risk-breakdown">
+                                <h4>Risk Breakdown</h4>
+                                <div class="breakdown-list">
+                                    <div class="breakdown-item critical">
+                                        <span class="risk-label">Critical Risk</span>
+                                        <span class="risk-count">5 devices</span>
+                                        <span class="risk-percent">10.4%</span>
+                                    </div>
+                                    <div class="breakdown-item high">
+                                        <span class="risk-label">High Risk</span>
+                                        <span class="risk-count">12 devices</span>
+                                        <span class="risk-percent">25%</span>
+                                    </div>
+                                    <div class="breakdown-item medium">
+                                        <span class="risk-label">Medium Risk</span>
+                                        <span class="risk-count">15 devices</span>
+                                        <span class="risk-percent">31.3%</span>
+                                    </div>
+                                    <div class="breakdown-item low">
+                                        <span class="risk-label">Low Risk</span>
+                                        <span class="risk-count">16 devices</span>
+                                        <span class="risk-percent">33.3%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Vulnerabilities -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-history"></i> Recently Discovered Vulnerabilities</h3>
+                            <button class="btn btn-secondary" id="viewAllVulns">
+                                View All Vulnerabilities
+                            </button>
+                        </div>
+                        <div class="vulnerabilities-list" id="recentVulnerabilities">
+                            <!-- Recent vulnerabilities will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Network Security Status -->
+                    <div class="dashboard-section">
+                        <div class="section-header">
+                            <h3><i class="fas fa-network-wired"></i> Network Security Status</h3>
+                        </div>
+                        <div class="network-status-grid">
+                            <div class="network-segment">
+                                <h4>Clinical Network</h4>
+                                <div class="segment-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Devices</span>
+                                        <span class="stat-value">32</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Vulnerable</span>
+                                        <span class="stat-value warning">14</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Compliance</span>
+                                        <span class="stat-value">82%</span>
+                                    </div>
+                                </div>
+                                <div class="segment-status">
+                                    <div class="status-dot warning"></div>
+                                    <span>Needs Attention</span>
+                                </div>
+                            </div>
+
+                            <div class="network-segment">
+                                <h4>Medical Imaging Network</h4>
+                                <div class="segment-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Devices</span>
+                                        <span class="stat-value">12</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Vulnerable</span>
+                                        <span class="stat-value critical">5</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Compliance</span>
+                                        <span class="stat-value">65%</span>
+                                    </div>
+                                </div>
+                                <div class="segment-status">
+                                    <div class="status-dot critical"></div>
+                                    <span>Critical</span>
+                                </div>
+                            </div>
+
+                            <div class="network-segment">
+                                <h4>Administrative Network</h4>
+                                <div class="segment-stats">
+                                    <div class="stat">
+                                        <span class="stat-label">Devices</span>
+                                        <span class="stat-value">4</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Vulnerable</span>
+                                        <span class="stat-value">0</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-label">Compliance</span>
+                                        <span class="stat-value">95%</span>
+                                    </div>
+                                </div>
+                                <div class="segment-status">
+                                    <div class="status-dot success"></div>
+                                    <span>Secure</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Medical Devices Inventory -->
+                <section id="devices" class="dashboard-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-microchip"></i> Medical Device Inventory</h1>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="deviceSearch" placeholder="Search devices...">
+                            </div>
+                            <button class="btn btn-primary" id="addDeviceBtn">
+                                <i class="fas fa-plus"></i> Add Device
+                            </button>
+                            <button class="btn btn-secondary" id="scanNetworkBtn">
+                                <i class="fas fa-wifi"></i> Network Scan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Device Filters -->
+                    <div class="device-filters">
+                        <div class="filter-group">
+                            <label>Risk Level</label>
+                            <div class="filter-chips">
+                                <button class="filter-chip active">All</button>
+                                <button class="filter-chip" data-risk="critical">Critical</button>
+                                <button class="filter-chip" data-risk="high">High</button>
+                                <button class="filter-chip" data-risk="medium">Medium</button>
+                                <button class="filter-chip" data-risk="low">Low</button>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <label>Department</label>
+                            <select id="departmentFilter">
+                                <option value="all">All Departments</option>
+                                <option value="radiology">Radiology</option>
+                                <option value="laboratory">Laboratory</option>
+                                <option value="cardiology">Cardiology</option>
+                                <option value="general">General Imaging</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select id="statusFilter">
+                                <option value="all">All Status</option>
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                                <option value="maintenance">Maintenance</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Devices Grid -->
+                    <div class="devices-grid" id="devicesGrid">
+                        <!-- Devices will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Vulnerabilities Management -->
+                <section id="vulnerabilities" class="dashboard-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-bug"></i> Vulnerability Management</h1>
+                        <div class="header-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="vulnSearch" placeholder="Search vulnerabilities...">
+                            </div>
+                            <button class="btn btn-danger" id="importCVEBtn">
+                                <i class="fas fa-database"></i> Import CVE Updates
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerability Summary -->
+                    <div class="vulnerability-summary">
+                        <div class="summary-card critical">
+                            <h4>Critical Vulnerabilities</h4>
+                            <div class="summary-count">5</div>
+                            <div class="summary-detail">
+                                <span>Avg. CVSS: 9.2</span>
+                                <span>Affects: 3 devices</span>
+                            </div>
+                        </div>
+                        <div class="summary-card high">
+                            <h4>High Vulnerabilities</h4>
+                            <div class="summary-count">12</div>
+                            <div class="summary-detail">
+                                <span>Avg. CVSS: 7.8</span>
+                                <span>Affects: 8 devices</span>
+                            </div>
+                        </div>
+                        <div class="summary-card medium">
+                            <h4>Medium Vulnerabilities</h4>
+                            <div class="summary-count">24</div>
+                            <div class="summary-detail">
+                                <span>Avg. CVSS: 5.4</span>
+                                <span>Affects: 15 devices</span>
+                            </div>
+                        </div>
+                        <div class="summary-card low">
+                            <h4>Low Vulnerabilities</h4>
+                            <div class="summary-count">16</div>
+                            <div class="summary-detail">
+                                <span>Avg. CVSS: 3.2</span>
+                                <span>Affects: 12 devices</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerabilities Table -->
+                    <div class="table-container">
+                        <table class="vulnerability-table">
+                            <thead>
+                                <tr>
+                                    <th>CVE ID</th>
+                                    <th>Vulnerability</th>
+                                    <th>CVSS Score</th>
+                                    <th>Affected Devices</th>
+                                    <th>Risk Level</th>
+                                    <th>Discovery Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vulnerabilityTable">
+                                <!-- Vulnerabilities will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Compliance Management -->
+                <section id="compliance" class="dashboard-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-file-contract"></i> Compliance Dashboard</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" id="generateComplianceReport">
+                                <i class="fas fa-file-pdf"></i> Generate Compliance Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compliance Standards -->
+                    <div class="compliance-standards">
+                        <div class="standard-card">
+                            <div class="standard-header">
+                                <h4>Ghana Data Protection Act (Act 843)</h4>
+                                <span class="compliance-badge success">85%</span>
+                            </div>
+                            <div class="standard-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="standard-requirements">
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Patient Data Encryption</span>
+                                </div>
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Access Control Implementation</span>
+                                </div>
+                                <div class="requirement pending">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Regular Security Audits</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="standard-card">
+                            <div class="standard-header">
+                                <h4>HIPAA Security Rule</h4>
+                                <span class="compliance-badge warning">70%</span>
+                            </div>
+                            <div class="standard-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <div class="standard-requirements">
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Risk Analysis</span>
+                                </div>
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Information System Activity Review</span>
+                                </div>
+                                <div class="requirement pending">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Contingency Plan Testing</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="standard-card">
+                            <div class="standard-header">
+                                <h4>NIST Cybersecurity Framework</h4>
+                                <span class="compliance-badge success">80%</span>
+                            </div>
+                            <div class="standard-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div class="standard-requirements">
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Asset Management</span>
+                                </div>
+                                <div class="requirement met">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Risk Assessment</span>
+                                </div>
+                                <div class="requirement pending">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Incident Response Testing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audit History -->
+                    <div class="audit-history">
+                        <h3><i class="fas fa-history"></i> Recent Compliance Audits</h3>
+                        <div class="table-container">
+                            <table class="audit-table">
+                                <thead>
+                                    <tr>
+                                        <th>Audit Date</th>
+                                        <th>Standard</th>
+                                        <th>Auditor</th>
+                                        <th>Findings</th>
+                                        <th>Status</th>
+                                        <th>Report</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="auditTable">
+                                    <!-- Audit history will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Alerts -->
+                <section id="alerts" class="dashboard-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-bell"></i> Security Alerts Center</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="configureAlertsBtn">
+                                <i class="fas fa-cog"></i> Configure Alerts
+                            </button>
+                            <button class="btn btn-danger" id="clearAllAlertsBtn">
+                                <i class="fas fa-trash"></i> Clear All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Alert Filters -->
+                    <div class="alert-filters">
+                        <div class="filter-chips">
+                            <button class="alert-filter active">All Alerts</button>
+                            <button class="alert-filter" data-severity="critical">Critical</button>
+                            <button class="alert-filter" data-severity="warning">Warning</button>
+                            <button class="alert-filter" data-severity="info">Info</button>
+                        </div>
+                        <div class="time-filter">
+                            <i class="fas fa-calendar"></i>
+                            <select id="alertTimeFilter">
+                                <option>Last 24 Hours</option>
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Alerts List -->
+                    <div class="alerts-container" id="alertsContainer">
+                        <!-- Alerts will be populated here -->
+                    </div>
+                </section>
+
+                <!-- Reports & Analytics -->
+                <section id="reports" class="dashboard-page">
+                    <div class="page-header">
+                        <h1><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+                        <div class="header-actions">
+                            <select id="reportType">
+                                <option>Security Overview</option>
+                                <option>Vulnerability Trend</option>
+                                <option>Compliance Report</option>
+                                <option>Device Risk Analysis</option>
+                                <option>Network Security</option>
+                            </select>
+                            <button class="btn btn-primary" id="generateReportBtn">
+                                <i class="fas fa-download"></i> Generate Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Charts -->
+                    <div class="report-charts">
+                        <div class="chart-container full-width">
+                            <h4>Vulnerability Trend Over Time</h4>
+                            <div id="vulnerabilityTrendChart"></div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4>Device Risk by Department</h4>
+                            <div id="departmentRiskChart"></div>
+                        </div>
+
+                        <div class="chart-container">
+                            <h4>Remediation Status</h4>
+                            <div id="remediationChart"></div>
+                        </div>
+                    </div>
+
+                    <!-- Report Data -->
+                    <div class="report-data">
+                        <div class="data-card">
+                            <h4><i class="fas fa-table"></i> Summary Statistics</h4>
+                            <div class="data-grid">
+                                <div class="data-item">
+                                    <span class="data-label">Total Devices</span>
+                                    <span class="data-value">48</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">Vulnerable Devices</span>
+                                    <span class="data-value warning">18</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">Critical Vulnerabilities</span>
+                                    <span class="data-value critical">5</span>
+                                </div>
+                                <div class="data-item">
+                                    <span class="data-label">Avg. Time to Remediate</span>
+                                    <span class="data-value">14.2 days</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="data-card">
+                            <h4><i class="fas fa-list"></i> Top Vulnerable Devices</h4>
+                            <div class="top-list" id="topVulnerableDevices">
+                                <!-- Top vulnerable devices will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Right Sidebar - Quick Actions & Notifications -->
+            <aside class="dashboard-sidebar">
+                <!-- Quick Actions -->
+                <div class="quick-actions-panel">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="action-buttons">
+                        <button class="action-btn" onclick="app.quickScan()">
+                            <i class="fas fa-search"></i>
+                            <span>Quick Scan</span>
+                        </button>
+                        <button class="action-btn" onclick="app.generateComplianceReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Compliance Report</span>
+                        </button>
+                        <button class="action-btn" onclick="app.viewCriticalDevices()">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Critical Devices</span>
+                        </button>
+                        <button class="action-btn" onclick="app.scheduleMaintenance()">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Schedule Maintenance</span>
+                        </button>
+                        <button class="action-btn" onclick="app.exportData()">
+                            <i class="fas fa-download"></i>
+                            <span>Export Data</span>
+                        </button>
+                        <button class="action-btn" onclick="app.contactVendor()">
+                            <i class="fas fa-headset"></i>
+                            <span>Contact Vendor</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-panel">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <!-- Recent activities will be populated here -->
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="system-status-panel">
+                    <h3><i class="fas fa-server"></i> System Status</h3>
+                    <div class="status-grid">
+                        <div class="status-item online">
+                            <i class="fas fa-wifi"></i>
+                            <div class="status-info">
+                                <span class="status-label">Network Monitor</span>
+                                <span class="status-value">Online</span>
+                            </div>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-database"></i>
+                            <div class="status-info">
+                                <span class="status-label">Vulnerability DB</span>
+                                <span class="status-value">Updated 5 min ago</span>
+                            </div>
+                        </div>
+                        <div class="status-item warning">
+                            <i class="fas fa-sync-alt"></i>
+                            <div class="status-info">
+                                <span class="status-label">Last Full Scan</span>
+                                <span class="status-value">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="status-item online">
+                            <i class="fas fa-shield-alt"></i>
+                            <div class="status-info">
+                                <span class="status-label">Security Level</span>
+                                <span class="status-value">High</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Modals -->
+        <div class="modal" id="deviceDetailsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalDeviceName">Device Details</h3>
+                    <button class="modal-close" onclick="app.closeModal('deviceDetailsModal')">&times;</button>
+                </div>
+                <div class="modal-body" id="deviceDetailsContent">
+                    <!-- Device details will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="vulnerabilityDetailsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalVulnTitle">Vulnerability Details</h3>
+                    <button class="modal-close" onclick="app.closeModal('vulnerabilityDetailsModal')">&times;</button>
+                </div>
+                <div class="modal-body" id="vulnerabilityDetailsContent">
+                    <!-- Vulnerability details will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="remediationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create Remediation Plan</h3>
+                    <button class="modal-close" onclick="app.closeModal('remediationModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="remediationForm">
+                        <!-- Remediation form will be here -->
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.35.0/dist/apexcharts.min.js"></script>
+    <script src="medical-data.js"></script>
+    <script src="medsecure.js"></script>
+</body>
+</html>
